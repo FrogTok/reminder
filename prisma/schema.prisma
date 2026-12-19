@@ -38,6 +38,25 @@ model User {
   createdReminders   Reminder[] @relation("CreatedBy")
   completedReminders Reminder[] @relation("CompletedBy")
   ownReminders       Reminder[] @relation("StreamerOwner")
+
+  // Private idea notes: only the owner ever reads or writes them.
+  notes Note[]
+}
+
+// Personal scratch notes (ideas, etc.). Never shared — not even with the
+// matched manager/streamer. They go away together with their owner's account.
+model Note {
+  id      String  @id @default(cuid())
+  title   String
+  content String?
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
 }
 
 model Reminder {

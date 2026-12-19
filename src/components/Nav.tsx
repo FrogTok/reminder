@@ -55,6 +55,16 @@ export function Nav({ displayName, role }: NavProps) {
             </Link>
           )}
           <Link
+            href="/notes"
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              pathname === "/notes"
+                ? "bg-surface-indigo text-ink"
+                : "text-muted hover:text-ink hover:bg-surface-indigo/60"
+            }`}
+          >
+            노트
+          </Link>
+          <Link
             href="/settings"
             className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
               pathname === "/settings"

@@ -12,6 +12,14 @@ export type ReminderDto = {
   completedBy: { displayName: string } | null;
 };
 
+export type NoteDto = {
+  id: string;
+  title: string;
+  content: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type StreamerSummary = {
   id: string;
   displayName: string;
