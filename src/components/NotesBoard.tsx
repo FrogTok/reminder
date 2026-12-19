@@ -13,6 +13,11 @@ function formatDate(value: string) {
   });
 }
 
+// 미리보기 높이(max-h-24)를 넘길 만한 길이면 아래쪽을 흐리게 처리합니다.
+function isLongPreview(content: string) {
+  return content.length > 140 || content.split("\n").length > 3;
+}
+
 const inputClass =
   "rounded-lg border border-hairline bg-canvas px-3 py-2.5 text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 
@@ -177,16 +182,26 @@ export function NotesBoard({ initialNotes }: { initialNotes: NoteDto[] }) {
                   </svg>
                   <div className="min-w-0 flex-1">
                     <p className="break-words font-semibold">{note.title}</p>
-                    {!isOpen && note.content && (
-                      <p className="mt-1 truncate text-sm text-muted">
-                        {note.content.replace(/\s+/g, " ")}
-                      </p>
-                    )}
                   </div>
                   <span className="shrink-0 text-xs text-muted">
                     {formatDate(note.updatedAt)}
                   </span>
                 </button>
+
+                {!isOpen && note.content && (
+                  // 접힌 상태의 미리보기도 마크다운으로 렌더링합니다. 버튼 안에 링크를
+                  // 중첩할 수 없어 버튼 밖에 두고, 클릭은 펼치기로 처리하며 링크는 비활성화합니다.
+                  <div
+                    onClick={() => toggleOpen(note.id)}
+                    className={`-mt-2 max-h-24 cursor-pointer overflow-hidden px-4 pb-4 pl-10 text-sm [&_a]:pointer-events-none ${
+                      isLongPreview(note.content)
+                        ? "[mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+                        : ""
+                    }`}
+                  >
+                    <Markdown text={note.content} />
+                  </div>
+                )}
 
                 {isOpen && (
                   <div className="flex flex-col gap-3 border-t border-hairline px-4 pb-4 pt-3">
